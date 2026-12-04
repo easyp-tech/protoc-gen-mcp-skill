@@ -2,47 +2,36 @@
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-An intelligent agent skill to help AI agents like Cursor, Copilot, and Claude Code write, generate, and manage
-Model Context Protocol (MCP) servers using `protoc-gen-mcp` and `easyp`. 
-
-This skill teaches agents to use `.proto` files as the single source of truth for generating type-safe Go MCP tools, ensuring strict schemas.
+An agent skill that teaches AI coding assistants (Claude Code, Antigravity, Cursor, Codex, Copilot) how to design, generate, and wire proto-first **Model Context Protocol (MCP)** servers using [`protoc-gen-mcp` v1.1.0](https://github.com/easyp-tech/protoc-gen-mcp) and [EasyP v1](https://easyp.tech).
 
 ## Installation
 
-You can install this skill globally for your agent (e.g., Cursor, Claude Code) using the Vercel `skills` CLI.
-
-First, ensure you have the `skills` CLI available via `npx`:
+Install globally using the [skills.sh](https://skills.sh) CLI:
 
 ```bash
 npx skills add easyp-tech/protoc-gen-mcp-skill -g
 ```
 
-> **Note:** Replace `easyp-tech` with the correct GitHub username/organization if using a fork.
-
-### Local Project Installation
-
-To install this skill specifically for a single project (rather than globally):
+Or install locally inside a single project:
 
 ```bash
 npx skills add easyp-tech/protoc-gen-mcp-skill
 ```
 
-## What This Skill Does
+## What This Skill Covers
 
-By installing this skill, your AI agent will gain expert-level understanding of:
-- **Defining MCP Tools in Protobuf:** Annotating RPC methods, types, and fields using `mcp.options.v1`.
-- **Generating Go Bindings:** Configuring `easyp.yaml` to generate `*.pb.go` and `*.mcp.go`.
-- **Implementing Handlers:** Writing the generated Go server interfaces (`<Service>ToolHandler`).
-- **MCP Constraints & Mappings:** Knowing precisely how Protobuf maps to JSON Schema validation for MCP clients.
+- **All 6 Target Languages (+ JS):** Go, Python (`dataclass`, `protobuf`, `dataclass+protobuf`), Java, Kotlin, TypeScript (and compiled JavaScript), and **Swift 6.2+**.
+- **Full MCP Primitive Surface (`mcp.options.v1`):** Tools, Prompts (`prompt`), Resources (`resource`: static `uri`, RFC 6570 `uri_template`, raw `content_field`, `source_file`), file-scoped Server Factories (`server`), Stateless Streamable HTTP with OAuth 2.1 / RS256 JWKS and per-tool `required_scopes`, and MCP Apps UI (`app_ui`, `ui://`, CSP).
+- **EasyP v1 Toolchain:** Split config (`protobuf.mod`, `protobuf.lock`, `easyp.yaml`, `easyp.gen.yaml`) pinned to `protoc-gen-mcp v1.1.0` plus exact companion runtime installation commands.
+- **ProtoJSON & JSON Schema Contract:** Proto3-driven requiredness, 17 supported Well-Known Types, nullability, and fail-fast rules.
 
-## Development & Usage
+## Structure
 
-The core instructions are located in `skills/protoc-gen-mcp/SKILL.md`. Agents will automatically parse these instructions and apply them when you ask tasks like:
-
-* "Generate an MCP tool from my exist proto file."
-* "What is the correct way to add a required field constraint to an MCP tool?"
-* "Setup easyp to generate protoc-gen-mcp bindings."
+- `skills/protoc-gen-mcp/SKILL.md` — workflow, target matrix, runtime packages, and design rules
+- `skills/protoc-gen-mcp/references/options-reference.md` — full `mcp.options.v1` (`91001`–`91010`) option reference
+- `skills/protoc-gen-mcp/references/schema-mapping.md` — Proto3 → JSON Schema & ProtoJSON mapping
+- `skills/protoc-gen-mcp/examples/` — runnable v1.1.0 examples for Go, Python (3 handler modes), Java, Kotlin, TypeScript, JavaScript, and Swift
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License — see [LICENSE](LICENSE).
