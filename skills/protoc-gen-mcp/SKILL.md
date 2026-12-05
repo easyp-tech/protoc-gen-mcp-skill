@@ -19,20 +19,18 @@ Check your installed `easyp` version first:
 easyp --version
 ```
 
-This workflow targets **EasyP v1** (`protobuf.mod`, `protobuf.lock`, `easyp.yaml`, `easyp.gen.yaml`). While `install.sh` (unpinned) / `brew` / `go install …@latest` still point to v0.17.0, install the latest v1 release or nightly (`v1.0.0` once GA, or `v1.0.0-nightly.20261014.1` — check `github.com/easyp-tech/easyp/releases`):
+This workflow targets **EasyP v1** (`protobuf.mod`, `protobuf.lock`, `easyp.yaml`, `easyp.gen.yaml`). While `install.sh` (unpinned) and `brew` still point to v0.17.0, install the latest v1 release or nightly (`v1.0.0` once GA, or `v1.0.0-nightly.20261014.1` — check `github.com/easyp-tech/easyp/releases`):
 
 ```bash
 EASYP_VERSION=v1.0.0-nightly.20261014.1
 curl -fsSL https://easyp.tech/install.sh | sh -s -- "$EASYP_VERSION"
-# or from source with Go 1.26.6+:
-go install "github.com/easyp-tech/easyp/cmd/easyp@$EASYP_VERSION"
 ```
 
 If the project already has a legacy v0 `easyp.yaml` (top-level `deps:`, `lint.use`, `generate.inputs`) and `easyp` exits with `legacy EasyP configuration detected`, migrate first with `easyp migrate` using [protobuf-expert-skill](https://github.com/easyp-tech/protobuf-expert-skill).
 
 ### 2. Pin `protoc-gen-mcp v1.2.0` Consistently
 
-Keep the `require` version in `protobuf.mod` identical to the `@v1.2.0` plugin version in `easyp.gen.yaml` (or preinstall via `curl -fsSL https://easyp.tech/install-mcp.sh | sh -s -- v1.2.0` / `go install github.com/easyp-tech/protoc-gen-mcp/cmd/protoc-gen-mcp@v1.2.0` and use `name: mcp` in `easyp.gen.yaml`) so `mcp/options/v1/options.proto` and the generated runtime calls never drift.
+Keep the `require` version in `protobuf.mod` identical to the `@v1.2.0` plugin version in `easyp.gen.yaml` (or preinstall via `curl -fsSL https://easyp.tech/install-mcp.sh | sh -s -- v1.2.0` and use `name: mcp` in `easyp.gen.yaml`) so `mcp/options/v1/options.proto` and the generated runtime calls never drift.
 
 Protos used only for Python, Java, Kotlin, TypeScript, or Swift do **not** require `option go_package` — the generator synthesizes internal protogen metadata automatically.
 
