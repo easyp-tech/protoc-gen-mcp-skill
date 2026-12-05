@@ -5,6 +5,20 @@ All notable changes to this skill will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-05
+
+### Added
+
+- Full `protoc-gen-mcp v1.2.0` coverage across `SKILL.md`, `references/options-reference.md`, `references/schema-mapping.md`, and `examples/go/README.md`:
+  - Multimodal tool outputs via `FieldOptions.content` (`ContentOptions`, `CONTENT_KIND_IMAGE`, `CONTENT_KIND_AUDIO`, `mime_type` / `mime_type_field`), output schema / `structuredContent` stripping, empty-bytes omission, and empty-MIME `isError: true` semantics.
+  - `ServerConfig.title`, `ServerConfig.instructions`, and `ServerConfig.instructions_file` (embedded via `go:embed` in Go; passed via `<File>MCPHandlers.instructions` on other targets).
+  - Go `mcpruntime.ServerOption` customization on `New<File>MCPServer` (`WithLogger`, `WithServerOptions`, `WithReceivingMiddleware`, `WithSendingMiddleware`, `WithTitle`, `WithInstructions`).
+
+### Changed
+
+- Updated version pins from `v1.1.0` to `v1.2.0` across `SKILL.md`, references, and all language examples.
+- Removed the obsolete `v1.1.0` gotchas for `ExampleValue.integer_value` (now emits exact 64-bit JSON integers without precision loss) and Go `ToolAnnotations.title` (now compiles and propagates cleanly across all targets).
+
 ## [0.4.0] - 2026-12-04
 
 ### Added

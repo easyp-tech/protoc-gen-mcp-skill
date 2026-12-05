@@ -1,7 +1,7 @@
 {
   "name": "protoc-gen-mcp-skill",
-  "description": "Teaches AI agents how to build proto-first MCP servers using protoc-gen-mcp v1.1.0 and EasyP v1 across Go, Python, Java, Kotlin, TypeScript, and Swift — covering tools, prompts, resources, server factories, stateless Streamable HTTP with OAuth 2.1 / JWKS, and MCP Apps UI.",
-  "version": "0.4.0",
+  "description": "Teaches AI agents how to build proto-first MCP servers using protoc-gen-mcp v1.2.0 and EasyP v1 across Go, Python, Java, Kotlin, TypeScript, and Swift — covering tools (including ImageContent/AudioContent media outputs), prompts, resources, server factories (title, instructions), stateless Streamable HTTP with OAuth 2.1 / JWKS, and MCP Apps UI.",
+  "version": "0.5.0",
   "author": {
     "name": "Khasbulat Abdullin"
   },
